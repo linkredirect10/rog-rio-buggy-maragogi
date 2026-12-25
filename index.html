@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Rogério Buggy Maragogi</title>
+<style>
+:root{--red:#ed171f;--yellow:#ffd51c;--blue:#05a9e8;--dark:#090909;--ink:#171717}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px 34px;background:linear-gradient(160deg,#101010,#202020 55%,#090909);font-family:Arial,Helvetica,sans-serif;color:#fff;display:flex;justify-content:center}
+main{width:min(100%,430px);text-align:center}
+.logo{display:block;width:min(82%,310px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 18px;border-radius:50%;filter:drop-shadow(0 8px 22px #0009)}
+h1{margin:0;font-size:clamp(27px,7vw,35px);font-weight:900;line-height:1.05;text-transform:uppercase}
+.sub{margin:9px 0 25px;color:var(--yellow);font-size:13px;font-weight:800;letter-spacing:2px}
+.links{display:grid;gap:13px}
+.link{display:flex;align-items:center;gap:14px;min-height:70px;padding:13px 16px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(110deg,#252525,#151515);color:#fff;text-decoration:none;text-align:left;font-size:16px;font-weight:800;box-shadow:0 5px 16px #0005;cursor:pointer}
+.link:active{transform:scale(.985)}
+.ico{width:43px;height:43px;flex:0 0 43px;border-radius:13px;display:grid;place-items:center;background:#ffffff12;font-size:23px;font-weight:900}
+.label{flex:1}.hint{display:block;margin-top:4px;font-size:11px;font-weight:500;color:#bdbdbd}
+.whats .ico{color:#35d875;background:#35d87518}.insta .ico{color:#ff6caa;background:#ff6caa18}.google .ico{color:var(--yellow);background:#ffd51c18}.pix .ico{color:var(--blue);background:#05a9e818}
+footer{margin-top:25px;color:#aaa;font-size:10px;font-weight:800;letter-spacing:1.8px}
+#pixhint{color:#bdbdbd}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo.webp" alt="Logo Rogério Buggy Maragogi">
+<h1>Rogério Buggy</h1>
+<p class="sub">MARAGOGI · ALAGOAS</p>
+<nav class="links" aria-label="Contato">
+<a class="link whats" href="https://wa.me/5582993081668" target="_blank" rel="noopener"><span class="ico">◉</span><span class="label">Falar pelo WhatsApp<small class="hint">(82) 99308-1668 · Faça sua reserva</small></span></a>
+<a class="link insta" href="https://www.instagram.com/rogeriobuggymaragogi/" target="_blank" rel="noopener"><span class="ico">◎</span><span class="label">Instagram<small class="hint">@rogeriobuggymaragogi</small></span></a>
+<a class="link google" href="https://g.page/r/CcbyecXk1uomECE/review" target="_blank" rel="noopener"><span class="ico">★</span><span class="label">Avaliar no Google<small class="hint">Sua opinião é muito importante!</small></span></a>
+<button class="link pix" id="pix" type="button"><span class="ico">◆</span><span class="label">Copiar chave Pix<small class="hint" id="pixhint">Toque para copiar · 82993081668</small></span></button>
+</nav>
+<footer>ROGÉRIO BUGGY · MARAGOGI — AL</footer>
+</main>
+<script>
+const key='82993081668';
+document.getElementById('pix').addEventListener('click',async()=>{
+ const hint=document.getElementById('pixhint');
+ try{await navigator.clipboard.writeText(key);hint.textContent='Chave Pix copiada!';}
+ catch(e){const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();hint.textContent='Chave Pix copiada!';}
+ setTimeout(()=>hint.textContent='Toque para copiar · 82993081668',2200);
+});
+</script>
+</body>
+</html>
